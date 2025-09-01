@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyHub - Sua Plataforma de Estudos</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Tela de Login -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <div class="logo">
+                <i class="fas fa-book"></i>
+                <h1>StudyHub</h1>
+            </div>
+            
+            <div class="login-form">
+                <input type="email" id="loginEmail" placeholder="Seu email" required>
+                <input type="password" id="loginSenha" placeholder="Sua senha" required>
+                <button onclick="fazerLogin()">Entrar</button>
+                <button class="secondary" onclick="mostrarRegistro()">Criar Conta</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Registro -->
+    <div id="registerScreen" class="screen">
+        <div class="login-container">
+            <div class="logo">
+                <i class="fas fa-book"></i>
+                <h1>Criar Conta</h1>
+            </div>
+            
+            <div class="login-form">
+                <input type="text" id="registerNome" placeholder="Seu nome completo" required>
+                <input type="email" id="registerEmail" placeholder="Seu email" required>
+                <input type="password" id="registerSenha" placeholder="Crie uma senha" required>
+                <button onclick="criarConta()">Criar Conta</button>
+                <button class="secondary" onclick="mostrarLogin()">Voltar ao Login</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela Principal -->
+    <div id="mainScreen" class="screen">
+        <header class="header">
+            <div class="header-left">
+                <i class="fas fa-book"></i>
+                <h2>StudyHub</h2>
+            </div>
+            <div class="header-right">
+                <span id="userName">Usuário</span>
+                <button onclick="sair()">Sair</button>
+            </div>
+        </header>
+
+        <nav class="sidebar">
+            <button class="nav-btn active" onclick="mostrarSecao('dashboard')">
+                <i class="fas fa-home"></i> Início
+            </button>
+            <button class="nav-btn" onclick="mostrarSecao('tarefas')">
+                <i class="fas fa-tasks"></i> Tarefas
+            </button>
+            <button class="nav-btn" onclick="mostrarSecao('flashcards')">
+                <i class="fas fa-sticky-note"></i> Flashcards
+            </button>
+            <button class="nav-btn" onclick="mostrarSecao('pomodoro')">
+                <i class="fas fa-clock"></i> Pomodoro
+            </button>
+            <button class="nav-btn" onclick="mostrarSecao('resumos')">
+                <i class="fas fa-file-alt"></i> Resumos
+            </button>
+            <button class="nav-btn" onclick="mostrarSecao('calculadora')">
+                <i class="fas fa-calculator"></i> Calculadora
+            </button>
+        </nav>
+
+        <main class="main-content">
+            <!-- Seção Dashboard -->
+            <div id="dashboard" class="secao active">
+                <h2>Bem-vindo ao StudyHub!</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-tasks"></i>
+                        <h3 id="totalTarefas">0</h3>
+                        <p>Tarefas</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-sticky-note"></i>
+                        <h3 id="totalFlashcards">0</h3>
+                        <p>Flashcards</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-file-alt"></i>
+                        <h3 id="totalResumos">0</h3>
+                        <p>Resumos</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção Tarefas -->
+            <div id="tarefas" class="secao">
+                <h2>📅 Minhas Tarefas</h2>
+                <div class="add-form">
+                    <input type="text" id="novaTarefa" placeholder="Nova tarefa...">
+                    <input type="text" id="tarefaMateria" placeholder="Matéria">
+                    <input type="date" id="tarefaPrazo">
+                    <button onclick="adicionarTarefa()">Adicionar</button>
+                </div>
+                <div id="listaTarefas" class="lista"></div>
+            </div>
+
+            <!-- Seção Flashcards -->
+            <div id="flashcards" class="secao">
+                <h2>🎲 Flashcards</h2>
+                <div class="add-form">
+                    <input type="text" id="flashPergunta" placeholder="Pergunta">
+                    <input type="text" id="flashResposta" placeholder="Resposta">
+                    <button onclick="adicionarFlashcard()">Adicionar</button>
+                </div>
+                <div id="listaFlashcards" class="lista"></div>
+            </div>
+
+            <!-- Seção Pomodoro -->
+            <div id="pomodoro" class="secao">
+                <h2>⏰ Timer Pomodoro</h2>
+                <div class="pomodoro-container">
+                    <div class="timer-display" id="timer">25:00</div>
+                    <div class="pomodoro-controls">
+                        <button onclick="iniciarPomodoro()">Iniciar</button>
+                        <button onclick="pausarPomodoro()">Pausar</button>
+                        <button onclick="resetarPomodoro()">Resetar</button>
+                    </div>
+                    <p>25 minutos de estudo + 5 minutos de pausa</p>
+                </div>
+            </div>
+
+            <!-- Seção Resumos -->
+            <div id="resumos" class="secao">
+                <h2>📚 Meus Resumos</h2>
+                <div class="add-form">
+                    <input type="text" id="resumoTitulo" placeholder="Título do resumo">
+                    <input type="text" id="resumoMateria" placeholder="Matéria">
+                    <textarea id="resumoConteudo" placeholder="Conteúdo do resumo..."></textarea>
+                    <button onclick="adicionarResumo()">Salvar Resumo</button>
+                </div>
+                <div id="listaResumos" class="lista"></div>
+            </div>
+
+            <!-- Seção Calculadora -->
+            <div id="calculadora" class="secao">
+                <h2>📊 Calculadora Científica</h2>
+                <div class="calculator">
+                    <input type="text" id="calcDisplay" readonly>
+                    <div class="calc-buttons">
+                        <button>7</button><button>8</button><button>9</button><button>+</button>
+                        <button>4</button><button>5</button><button>6</button><button>-</button>
+                        <button>1</button><button>2</button><button>3</button><button>*</button>
+                        <button>0</button><button>.</button><button>=</button><button>/</button>
+                        <button>C</button><button>√</button><button>^</button><button>()</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="database.js"></script>
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+studyhub-website/
+│── index.html          # Página principal
+│── style.css           # Estilos CSS
+│── script.js           # JavaScript principal
+│── auth.js             # Sistema de autenticação
+│── database.js         # Simulação de banco de dados
+│── manifest.json       # Para PWA (opcional)
+│── icons/
+│   ├── icon-192.png    # Ícones para PWA
+│   └── icon-512.png
